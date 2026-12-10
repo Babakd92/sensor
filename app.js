@@ -2,8 +2,8 @@ const SIGNUP_ENDPOINT = "";
 const FALLBACK_EMAIL = "dialameh.babak@gmail.com";
 const SENSOR_LATITUDE = 40.743377;
 const SENSOR_LONGITUDE = -84.024581;
-const dashboardUpdatedAt = "2026-12-09 17:15";
-const ndviImageUrl = "sentinel2_ndvi_latest.png?v=20261209171549";
+const dashboardUpdatedAt = "2026-12-10 18:56";
+const ndviImageUrl = "sentinel2_ndvi_latest.png?v=20261210185629";
 const ndviAcquiredAt = "2026-12-09";
 const ndviCloudPercent = 0.0;
 const ndviStatusMessage = "";
@@ -14,11 +14,6 @@ const chartHoverTargets = {
 };
 
 const precipData = [
-  {
-    "date": "2026-12-02",
-    "value": 0.0,
-    "type": "past"
-  },
   {
     "date": "2026-12-03",
     "value": 0.0,
@@ -52,7 +47,7 @@ const precipData = [
   {
     "date": "2026-12-09",
     "value": 0.0,
-    "type": "future"
+    "type": "past"
   },
   {
     "date": "2026-12-10",
@@ -66,32 +61,32 @@ const precipData = [
   },
   {
     "date": "2026-12-12",
-    "value": 1.2,
+    "value": 0.1,
     "type": "future"
   },
   {
     "date": "2026-12-13",
-    "value": 11.3,
+    "value": 11.5,
     "type": "future"
   },
   {
     "date": "2026-12-14",
-    "value": 21.4,
+    "value": 41.3,
     "type": "future"
   },
   {
     "date": "2026-12-15",
-    "value": 0.4,
+    "value": 7.2,
     "type": "future"
   },
   {
     "date": "2026-12-16",
-    "value": 0.0,
+    "value": 0.1,
     "type": "future"
   },
   {
     "date": "2026-12-17",
-    "value": 5.4,
+    "value": 0.5,
     "type": "future"
   },
   {
@@ -101,7 +96,7 @@ const precipData = [
   },
   {
     "date": "2026-12-19",
-    "value": 0.6,
+    "value": 7.5,
     "type": "future"
   },
   {
@@ -111,11 +106,16 @@ const precipData = [
   },
   {
     "date": "2026-12-21",
-    "value": 0.0,
+    "value": 0.9,
     "type": "future"
   },
   {
     "date": "2026-12-22",
+    "value": 19.8,
+    "type": "future"
+  },
+  {
+    "date": "2026-12-23",
     "value": 0.0,
     "type": "future"
   }
@@ -123,14 +123,9 @@ const precipData = [
 
 const tempData = [
   {
-    "date": "2026-12-02",
-    "pastMin": 7.67,
-    "pastMax": 8.4
-  },
-  {
     "date": "2026-12-03",
     "pastMin": 6.17,
-    "pastMax": 15.18
+    "pastMax": 6.85
   },
   {
     "date": "2026-12-04",
@@ -159,137 +154,134 @@ const tempData = [
   },
   {
     "date": "2026-12-09",
-    "futureMin": -3.0,
-    "futureMax": 7.6
+    "pastMin": -2.67,
+    "pastMax": 7.55
   },
   {
     "date": "2026-12-10",
-    "futureMin": -0.1,
-    "futureMax": 7.5
+    "futureMin": -2.4,
+    "futureMax": 8.8
   },
   {
     "date": "2026-12-11",
-    "futureMin": 0.3,
-    "futureMax": 5.5
+    "futureMin": -0.0,
+    "futureMax": 4.5
   },
   {
     "date": "2026-12-12",
-    "futureMin": 0.4,
-    "futureMax": 10.2
+    "futureMin": -0.0,
+    "futureMax": 10.6
   },
   {
     "date": "2026-12-13",
-    "futureMin": 5.0,
-    "futureMax": 9.0
+    "futureMin": 6.0,
+    "futureMax": 8.1
   },
   {
     "date": "2026-12-14",
-    "futureMin": -1.6,
-    "futureMax": 5.0
+    "futureMin": -1.1,
+    "futureMax": 6.1
   },
   {
     "date": "2026-12-15",
-    "futureMin": -9.1,
-    "futureMax": -1.0
+    "futureMin": -8.2,
+    "futureMax": -1.1
   },
   {
     "date": "2026-12-16",
-    "futureMin": -10.1,
-    "futureMax": -1.6
+    "futureMin": -11.3,
+    "futureMax": 1.9
   },
   {
     "date": "2026-12-17",
-    "futureMin": -1.6,
-    "futureMax": 0.7
+    "futureMin": -5.7,
+    "futureMax": 1.9
   },
   {
     "date": "2026-12-18",
-    "futureMin": 0.2,
-    "futureMax": 2.5
+    "futureMin": -7.8,
+    "futureMax": 1.2
   },
   {
     "date": "2026-12-19",
-    "futureMin": -1.4,
-    "futureMax": 1.0
+    "futureMin": -0.6,
+    "futureMax": 3.3
   },
   {
     "date": "2026-12-20",
-    "futureMin": -0.7,
-    "futureMax": 2.2
+    "futureMin": -1.1,
+    "futureMax": 5.9
   },
   {
     "date": "2026-12-21",
-    "futureMin": -1.0,
-    "futureMax": 3.8
+    "futureMin": 3.1,
+    "futureMax": 10.7
   },
   {
     "date": "2026-12-22",
-    "futureMin": -1.7,
-    "futureMax": 3.7
+    "futureMin": 1.3,
+    "futureMax": 10.9
+  },
+  {
+    "date": "2026-12-23",
+    "futureMin": -0.7,
+    "futureMax": 3.8
   }
 ];
 
 const forecastRiskData = [
   {
-    "date": "2026-12-09",
-    "rain": 0.0,
-    "rainProbability": 9.0,
-    "wind": 15.6
-  },
-  {
     "date": "2026-12-10",
     "rain": 0.0,
-    "rainProbability": 8.0,
-    "wind": 13.7
+    "rainProbability": 1.0,
+    "wind": 14.5
   },
   {
     "date": "2026-12-11",
     "rain": 0.0,
-    "rainProbability": 31.0,
-    "wind": 22.5
+    "rainProbability": 8.0,
+    "wind": 20.6
   },
   {
     "date": "2026-12-12",
-    "rain": 1.2,
-    "rainProbability": 9.0,
-    "wind": 29.0
+    "rain": 0.1,
+    "rainProbability": 3.0,
+    "wind": 32.8
   },
   {
     "date": "2026-12-13",
-    "rain": 11.3,
-    "rainProbability": 54.0,
-    "wind": 33.8
+    "rain": 11.5,
+    "rainProbability": 89.0,
+    "wind": 30.9
   },
   {
     "date": "2026-12-14",
-    "rain": 21.4,
-    "rainProbability": 58.0,
-    "wind": 28.1
+    "rain": 41.3,
+    "rainProbability": 88.0,
+    "wind": 30.8
   },
   {
     "date": "2026-12-15",
-    "rain": 0.4,
-    "rainProbability": 29.0,
-    "wind": 22.0
+    "rain": 7.2,
+    "rainProbability": 54.0,
+    "wind": 39.5
+  },
+  {
+    "date": "2026-12-16",
+    "rain": 0.1,
+    "rainProbability": 17.0,
+    "wind": 29.3
   }
 ];
 
 const historicalSummaryData = [
   {
-    "date": "2026-12-02",
-    "minTemp": 7.67,
-    "maxTemp": 8.4,
-    "precipitation": 0.0,
-    "solarRadiation": 0.0,
-    "windSpeed": 1.31
-  },
-  {
     "date": "2026-12-03",
     "minTemp": 6.17,
-    "maxTemp": 15.18,
+    "maxTemp": 6.85,
     "precipitation": 0.0,
-    "solarRadiation": 53.21,
-    "windSpeed": 1.72
+    "solarRadiation": 0.0,
+    "windSpeed": 0.95
   },
   {
     "date": "2026-12-04",
@@ -330,138 +322,146 @@ const historicalSummaryData = [
     "precipitation": 0.0,
     "solarRadiation": 48.83,
     "windSpeed": 2.22
+  },
+  {
+    "date": "2026-12-09",
+    "minTemp": -2.67,
+    "maxTemp": 7.55,
+    "precipitation": 0.0,
+    "solarRadiation": 32.61,
+    "windSpeed": 1.15
   }
 ];
 
 const forecastTableData = [
   {
-    "date": "2026-12-09",
-    "condition": "Overcast",
-    "maxTemp": 7.6,
-    "minTemp": -3.0,
-    "rainMm": 0.0,
-    "rainProbability": 9.0,
-    "windKmh": 15.6
-  },
-  {
     "date": "2026-12-10",
     "condition": "Overcast",
-    "maxTemp": 7.5,
-    "minTemp": -0.1,
+    "maxTemp": 8.8,
+    "minTemp": -2.4,
     "rainMm": 0.0,
-    "rainProbability": 8.0,
-    "windKmh": 13.7
+    "rainProbability": 1.0,
+    "windKmh": 14.5
   },
   {
     "date": "2026-12-11",
     "condition": "Overcast",
-    "maxTemp": 5.5,
-    "minTemp": 0.3,
+    "maxTemp": 4.5,
+    "minTemp": -0.0,
     "rainMm": 0.0,
-    "rainProbability": 31.0,
-    "windKmh": 22.5
+    "rainProbability": 8.0,
+    "windKmh": 20.6
   },
   {
     "date": "2026-12-12",
-    "condition": "Dense drizzle",
-    "maxTemp": 10.2,
-    "minTemp": 0.4,
-    "rainMm": 1.2,
-    "rainProbability": 9.0,
-    "windKmh": 29.0
+    "condition": "Light drizzle",
+    "maxTemp": 10.6,
+    "minTemp": -0.0,
+    "rainMm": 0.1,
+    "rainProbability": 3.0,
+    "windKmh": 32.8
   },
   {
     "date": "2026-12-13",
     "condition": "Slight rain",
-    "maxTemp": 9.0,
-    "minTemp": 5.0,
-    "rainMm": 11.3,
-    "rainProbability": 54.0,
-    "windKmh": 33.8
+    "maxTemp": 8.1,
+    "minTemp": 6.0,
+    "rainMm": 11.5,
+    "rainProbability": 89.0,
+    "windKmh": 30.9
   },
   {
     "date": "2026-12-14",
     "condition": "Heavy snow",
-    "maxTemp": 5.0,
-    "minTemp": -1.6,
-    "rainMm": 21.4,
-    "rainProbability": 58.0,
-    "windKmh": 28.1
+    "maxTemp": 6.1,
+    "minTemp": -1.1,
+    "rainMm": 41.3,
+    "rainProbability": 88.0,
+    "windKmh": 30.8
   },
   {
     "date": "2026-12-15",
+    "condition": "Heavy snow",
+    "maxTemp": -1.1,
+    "minTemp": -8.2,
+    "rainMm": 7.2,
+    "rainProbability": 54.0,
+    "windKmh": 39.5
+  },
+  {
+    "date": "2026-12-16",
     "condition": "Light drizzle",
-    "maxTemp": -1.0,
-    "minTemp": -9.1,
-    "rainMm": 0.4,
-    "rainProbability": 29.0,
-    "windKmh": 22.0
+    "maxTemp": 1.9,
+    "minTemp": -11.3,
+    "rainMm": 0.1,
+    "rainProbability": 17.0,
+    "windKmh": 29.3
   }
 ];
 
 const secondWeekForecastTableData = [
   {
-    "date": "2026-12-16",
-    "condition": "Overcast",
-    "maxTemp": -1.6,
-    "minTemp": -10.1,
-    "rainMm": 0.0,
-    "rainProbability": 9.0,
-    "windKmh": 18.1
-  },
-  {
     "date": "2026-12-17",
-    "condition": "Moderate snow",
-    "maxTemp": 0.7,
-    "minTemp": -1.6,
-    "rainMm": 5.4,
-    "rainProbability": 13.0,
-    "windKmh": 21.9
+    "condition": "Light drizzle",
+    "maxTemp": 1.9,
+    "minTemp": -5.7,
+    "rainMm": 0.5,
+    "rainProbability": 20.0,
+    "windKmh": 29.9
   },
   {
     "date": "2026-12-18",
     "condition": "Foggy",
-    "maxTemp": 2.5,
-    "minTemp": 0.2,
+    "maxTemp": 1.2,
+    "minTemp": -7.8,
     "rainMm": 0.0,
-    "rainProbability": 7.0,
-    "windKmh": 26.0
+    "rainProbability": 10.0,
+    "windKmh": 21.4
   },
   {
     "date": "2026-12-19",
-    "condition": "Slight snow",
-    "maxTemp": 1.0,
-    "minTemp": -1.4,
-    "rainMm": 0.6,
-    "rainProbability": 3.0,
-    "windKmh": 18.7
+    "condition": "Slight rain",
+    "maxTemp": 3.3,
+    "minTemp": -0.6,
+    "rainMm": 7.5,
+    "rainProbability": 10.0,
+    "windKmh": 25.9
   },
   {
     "date": "2026-12-20",
-    "condition": "Foggy",
-    "maxTemp": 2.2,
-    "minTemp": -0.7,
+    "condition": "Overcast",
+    "maxTemp": 5.9,
+    "minTemp": -1.1,
     "rainMm": 0.0,
-    "rainProbability": 26.0,
-    "windKmh": 15.6
+    "rainProbability": 12.0,
+    "windKmh": 24.5
   },
   {
     "date": "2026-12-21",
-    "condition": "Overcast",
-    "maxTemp": 3.8,
-    "minTemp": -1.0,
-    "rainMm": 0.0,
-    "rainProbability": 23.0,
-    "windKmh": 14.2
+    "condition": "Light drizzle",
+    "maxTemp": 10.7,
+    "minTemp": 3.1,
+    "rainMm": 0.9,
+    "rainProbability": 19.0,
+    "windKmh": 33.5
   },
   {
     "date": "2026-12-22",
+    "condition": "Moderate showers",
+    "maxTemp": 10.9,
+    "minTemp": 1.3,
+    "rainMm": 19.8,
+    "rainProbability": 26.0,
+    "windKmh": 34.4
+  },
+  {
+    "date": "2026-12-23",
     "condition": "Overcast",
-    "maxTemp": 3.7,
-    "minTemp": -1.7,
+    "maxTemp": 3.8,
+    "minTemp": -0.7,
     "rainMm": 0.0,
-    "rainProbability": 19.0,
-    "windKmh": 18.8
+    "rainProbability": 27.0,
+    "windKmh": 15.4
   }
 ];
 
